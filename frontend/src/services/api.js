@@ -16,7 +16,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-export const registerUser = (payload) => api.post("/register", payload);
+export const registerUser = (payload) => api.post("/auth/register", payload);
 export const loginUser = (payload) => api.post("/login", payload);
 export const getExpenses = (category = "") =>
   api.get("/expense", {
