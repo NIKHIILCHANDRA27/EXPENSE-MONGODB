@@ -17,14 +17,14 @@ api.interceptors.request.use((config) => {
 });
 
 export const registerUser = (payload) => api.post("/auth/register", payload);
-export const loginUser = (payload) => api.post("/login", payload);
+export const loginUser = (payload) => api.post("/auth/login", payload);
 export const getExpenses = (category = "") =>
-  api.get("/expense", {
+  api.get("/expenses", {
     params: category ? { category } : {}
   });
 
-export const addExpense = (payload) => api.post("/expense", payload);
-export const updateExpense = (id, payload) => api.put(`/expense/${id}`, payload);
-export const deleteExpense = (id) => api.delete(`/expense/${id}`);
+export const addExpense = (payload) => api.post("/expenses", payload);
+export const updateExpense = (id, payload) => api.put(`/expenses/${id}`, payload);
+export const deleteExpense = (id) => api.delete(`/expenses/${id}`);
 
 export default api;
